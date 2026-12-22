@@ -184,6 +184,9 @@
     font-size: 13.5px;
   }
 
+  /* The bar is sticky: without this it covers the title an anchor goes to. */
+  section[id] { scroll-margin-top: 72px; }
+
   [data-lang] { display: none; }
   [data-lang].active { display: block; }
 </style>
@@ -198,17 +201,17 @@
 <main>
 
 <!-- ================= SPANISH ================= -->
-<div data-lang="es" class="active">
+<div data-lang="es" lang="es" class="active">
 
   <header class="doc-header">
     <p class="eyebrow">Eternal Stone Bible</p>
     <h1 class="serif">Política de Privacidad</h1>
-    <p class="subline">Última actualización: julio de 2026</p>
+    <p class="subline">Última actualización: [FECHA]</p>
   </header>
 
   <section>
     <p>Eternal Stone Bible es una aplicación de Eternal Stone (Victor Javier Vidal Durón, desarrollador individual). La Biblia, los planes de lectura, la oración y el resto de las funciones esenciales son y seguirán siendo completamente gratis.</p>
-    <p>La app funciona sin necesidad de crear una cuenta. Iniciar sesión con Google es <strong>opcional</strong> y solo sirve para sincronizar tu contenido entre tus dispositivos.</p>
+    <p>No necesitas crear una cuenta para usar la app. La primera vez que la abres, la app crea sola un usuario anónimo en Firebase, sin tu nombre ni tu correo. Su identificador va en los reportes de fallo. Iniciar sesión con Google es <strong>opcional</strong>: sirve para sincronizar tu contenido entre tus dispositivos y para recuperar tus compras si cambias de dispositivo.</p>
   </section>
 
   <section>
@@ -216,23 +219,27 @@
     <div class="datacard">
       <div class="datarow">
         <dt>Cuenta</dt>
-        <dd>Si eliges iniciar sesión con Google, recibimos tu nombre y tu correo electrónico de Google para identificar tu cuenta.</dd>
+        <dd>Si eliges iniciar sesión con Google, recibimos tu nombre, tu correo electrónico y la dirección web de tu foto de perfil de Google para identificar tu cuenta.</dd>
       </div>
       <div class="datarow">
         <dt>Tu contenido</dt>
-        <dd>Solo si iniciaste sesión: tus favoritos, notas, resaltados, marcadores, tarjetas de memorización y tu historial de repasos se guardan bajo tu propia cuenta, para que los tengas en todos tus dispositivos. Nunca son visibles para otros usuarios — la app no tiene funciones sociales, de mensajería ni de contenido público.</dd>
+        <dd>Solo si iniciaste sesión: tus favoritos (con sus etiquetas y notas), tus notas (también las oraciones de la lectio que guardas como nota), tus resaltados, tus tarjetas de memorización y un resumen de tus repasos (por ejemplo, tu mejor racha y los días en que repasaste) se guardan bajo tu propia cuenta, para que los tengas en todos tus dispositivos. Si dos dispositivos cambian lo mismo y tú eliges en la app cómo queda, se guarda en tu cuenta una copia de las dos versiones y del resultado. Si usaste versiones anteriores de la app, en tu cuenta también puede haber un registro de cada repaso; la app va borrando los que tienen más de 12 meses. Ningún otro usuario puede ver tu contenido: la app no tiene mensajería ni contenido público. Si compartes un plan o un estudio con un enlace, sus datos van dentro del enlace y nuestro servidor no los recibe; los ve quien abra ese enlace.</dd>
       </div>
       <div class="datarow">
         <dt>Compras</dt>
-        <dd>Si adquieres la ofrenda/función premium a través de Google Play, el procesamiento lo maneja RevenueCat, que recibe los datos de la compra y tu suscripción — nunca tu contenido bíblico.</dd>
+        <dd>Las compras (la ofrenda o la función premium) se pagan con Google Play y las procesa RevenueCat. RevenueCat se pone en marcha al abrir la app, aunque no compres nada, y te asigna un identificador anónimo propio. Si inicias sesión, también recibe el identificador de tu cuenta. Si compras, recibe los datos de la compra y de tu suscripción. Nunca recibe tu contenido bíblico. Si canjeas un código de regalo, la app lo manda a nuestro servidor de canje, en Vercel. El código, tu identificador de usuario y la fecha del canje quedan anotados en nuestra base de datos, en Firebase. Según RevenueCat, puede deducir tu país a partir de tu dirección IP. No recibe tu ubicación exacta.</dd>
       </div>
       <div class="datarow">
         <dt>Diagnóstico de fallos</dt>
-        <dd>Usamos Firebase Crashlytics para detectar y corregir errores técnicos. Desde el primer uso de la app, se genera un identificador anónimo de dispositivo (sin relación con tu identidad) para asociar los reportes de fallo y poder investigarlos. Si inicias sesión, ese identificador queda además vinculado a tu cuenta.</dd>
+        <dd>Usamos Firebase Crashlytics para detectar y corregir errores técnicos. Está activo siempre, desde el primer uso de la app. Cada reporte de fallo lleva detalles técnicos del error, unos identificadores de instalación que crean Firebase y Crashlytics, y el identificador del usuario anónimo de la app. Si inicias sesión, los reportes que se envíen después llevan el identificador de tu cuenta. Con el reporte viaja también un registro de lo último que hiciste en la app. Ese registro puede incluir, por ejemplo, el libro, el capítulo y el versículo que leías o compartías, el tema que escuchabas o que terminaste una oración. En las versiones de la app anteriores a la 3.2.63 también podía incluir la emoción que elegías o el nombre que le dabas a una colección.</dd>
       </div>
       <div class="datarow">
         <dt>Recordatorios</dt>
         <dd>Las notificaciones (versículo del día, oración, memorización, etc.) se programan y se generan enteramente dentro de tu propio dispositivo. Nunca se envían a nuestros servidores ni a ningún servicio externo.</dd>
+      </div>
+      <div class="datarow">
+        <dt>Seguridad</dt>
+        <dd>Para proteger el servicio de abusos, la app usa Firebase App Check con Google Play Integrity. Desde la primera vez que abres la app, aunque no inicies sesión, App Check pide a Google Play una prueba de que es la app original en un dispositivo real, y la app la usa al conectarse a nuestros servicios en Firebase. Para dar esa prueba, Google Play revisa la app, su licencia, el entorno y el dispositivo, y recibe datos técnicos sobre ellos. App Check no guarda esos datos. Google Play los trata según sus propias condiciones y, según Google, los borra después de un plazo fijo. Nosotros no los usamos para identificarte.</dd>
       </div>
     </div>
 
@@ -247,35 +254,58 @@
     <ul>
       <li>Sincronizar tu contenido entre los dispositivos donde usas la app.</li>
       <li>Restaurar tus compras si cambias de dispositivo.</li>
+      <li>Canjear tus códigos de regalo.</li>
       <li>Detectar y corregir errores técnicos.</li>
+      <li>Proteger el servicio de abusos.</li>
     </ul>
   </section>
 
   <section>
     <h2 class="serif">Con quién la compartimos</h2>
-    <p>Usamos los siguientes proveedores como procesadores de servicio — actúan bajo nuestras instrucciones, no como destinatarios independientes de tu información:</p>
+    <p>Usamos estos proveedores para que la app funcione:</p>
     <ul>
-      <li><strong>Google Firebase</strong> (autenticación, sincronización de tu contenido, diagnóstico de fallos)</li>
+      <li><strong>Google Firebase</strong> (autenticación, sincronización de tu contenido, diagnóstico de fallos y App Check)</li>
       <li><strong>RevenueCat</strong> (procesamiento de compras dentro de la app)</li>
+      <li><strong>Vercel</strong> (aloja nuestro servidor de canje de códigos de regalo)</li>
+      <li><strong>GitHub</strong> (aloja esta página, los enlaces para compartir y las descargas de versiones de la Biblia; guarda la dirección IP de quien entra, por seguridad)</li>
     </ul>
+    <p>Firebase y RevenueCat son procesadores de servicio: actúan bajo nuestras instrucciones, no como destinatarios independientes de tu información.</p>
+    <p>Además, Google Play revisa la app y el dispositivo con Play Integrity (ver «Seguridad» arriba). Para eso sigue sus propias condiciones, no nuestras instrucciones.</p>
     <p>Cada uno tiene su propia política de privacidad. No vendemos ni compartimos tu información con fines publicitarios.</p>
   </section>
 
   <section>
     <h2 class="serif">Seguridad y retención</h2>
-    <p>Tu contenido sincronizado se conserva mientras exista tu cuenta. Puedes eliminar tu cuenta y todo tu contenido sincronizado directamente desde la app (ver "Tus derechos" abajo) o solicitándolo por correo; en ambos casos, el contenido en la nube se borra de inmediato.</p>
+    <p>Tu contenido sincronizado se conserva mientras exista tu cuenta. Puedes eliminar tu cuenta y tu contenido sincronizado desde la app o pedirlo por correo. Qué se borra, qué queda y en qué plazos está en «Eliminar tu cuenta», abajo.</p>
+  </section>
+
+  <section id="eliminar-cuenta">
+    <h2 class="serif">Eliminar tu cuenta</h2>
+    <p>Puedes eliminar tu cuenta directamente en la app: abre <strong>Ajustes → Cuenta → Eliminar cuenta</strong> y confirma. También puedes pedirlo por correo a <a href="mailto:victorvdu+eternalstone@gmail.com">victorvdu+eternalstone@gmail.com</a>; en ese caso, lo hacemos nosotros.</p>
+    <p>Al confirmar, la app borra tu contenido en la nube, una parte tras otra: favoritos, notas, resaltados, tarjetas de memorización, el resumen y el registro de tus repasos, y las copias guardadas cuando elegiste entre dos versiones. Después borra tu cuenta y cierra tu sesión. Tu cuenta de Google no se elimina: solo deja de estar unida a la app.</p>
+    <p>Si algo falla, la app te avisa y se detiene. Para entonces, parte de tu contenido en la nube, o todo, puede haberse borrado ya. Puedes intentarlo de nuevo o escribirnos.</p>
+    <p>Lo que está guardado en ese teléfono no se borra: tu contenido sigue en la app. Puedes quitarlo tú desde los ajustes del teléfono o desinstalando la app. Si usas la copia de seguridad de Android, Google puede guardar además una copia en tu cuenta de Google; esa la controlas tú.</p>
+    <p>Antes de eliminar tu cuenta, cierra sesión en tus otros dispositivos. Si otro dispositivo sigue con la sesión abierta, lo que suba después podría quedar en nuestros servidores.</p>
+    <p>Hay cosas que la app no borra, o que tardan en borrarse:</p>
+    <ul>
+      <li>En RevenueCat quedan tu identificador y tu historial de compras.</li>
+      <li>Si canjeaste un código de regalo, queda anotado el canje, con tu identificador de usuario y la fecha.</li>
+      <li>Según Firebase, la información de inicio de sesión de tu cuenta se quita de sus sistemas y de sus copias de seguridad en un plazo de hasta 180 días después de eliminarla.</li>
+      <li>Según Firebase, Crashlytics guarda los reportes de fallo y sus identificadores durante 90 días. Después empieza a quitarlos de sus sistemas y de sus copias de seguridad.</li>
+    </ul>
+    <p>Si quieres que borremos también tu registro en RevenueCat, con tu historial de compras, y la anotación de tu código de regalo, escríbenos antes de eliminar tu cuenta y copia en el correo tu ID de soporte (Ajustes → Cuenta).</p>
   </section>
 
   <section>
     <h2 class="serif">Tus derechos: acceder, corregir o eliminar tu información</h2>
-    <p>Puedes eliminar tu cuenta directamente en la app: abre <strong>Ajustes → Cuenta → Eliminar cuenta</strong>, confirma la acción, y de inmediato se borran tu cuenta y todo tu contenido sincronizado (favoritos, notas, resaltados, marcadores, tarjetas de memorización, tu historial de repasos y tus estadísticas de memorización) de nuestros servidores. El contenido que quede guardado localmente en ese dispositivo no se borra automáticamente (igual que al cerrar sesión) — puedes borrarlo tú mismo desde los ajustes del dispositivo o desinstalando la app.</p>
-    <p>Si prefieres no usar la app, o quieres acceder a tu información, corregirla, o solicitar la eliminación por otro medio, escríbenos a <a href="mailto:victorvdu+eternalstone@gmail.com">victorvdu+eternalstone@gmail.com</a>. Atenderemos tu solicitud en un plazo razonable.</p>
+    <p>Para eliminar tu cuenta, mira <a href="#eliminar-cuenta">«Eliminar tu cuenta»</a>, arriba.</p>
+    <p>Si prefieres no usar la app, o quieres acceder a tu información, corregirla, o solicitar la eliminación por otro medio, escríbenos a <a href="mailto:victorvdu+eternalstone@gmail.com">victorvdu+eternalstone@gmail.com</a>. Atenderemos tu solicitud en un plazo de 30 días.</p>
     <p>Si resides en una región con derechos de privacidad adicionales (por ejemplo, el Espacio Económico Europeo, el Reino Unido o California), puedes ejercerlos escribiéndonos al mismo correo.</p>
   </section>
 
   <section>
     <h2 class="serif">Menores de edad</h2>
-    <p>La lectura de la Biblia y las funciones esenciales de la app están disponibles para todo público. No dirigimos la aplicación intencionalmente a niños menores de 13 años ni recopilamos conscientemente información personal de ellos. Si un padre o tutor cree que esto ha ocurrido, puede escribirnos para eliminar la información.</p>
+    <p>La lectura de la Biblia y las funciones esenciales de la app están disponibles para todo público. No dirigimos la aplicación intencionalmente a niños menores de 13 años ni recopilamos conscientemente información personal de ellos. Si un padre o tutor cree que esto ha ocurrido, puede escribirnos para eliminar la información. La app incluye «Biblia para niños», una sección de historias bíblicas que no pide datos personales. Los reportes de fallo funcionan ahí igual que en el resto de la app.</p>
   </section>
 
   <section>
@@ -290,17 +320,17 @@
 </div>
 
 <!-- ================= ENGLISH ================= -->
-<div data-lang="en">
+<div data-lang="en" lang="en">
 
   <header class="doc-header">
     <p class="eyebrow">Eternal Stone Bible</p>
     <h1 class="serif">Privacy Policy</h1>
-    <p class="subline">Last updated: July 2026</p>
+    <p class="subline">Last updated: [FECHA]</p>
   </header>
 
   <section>
     <p>Eternal Stone Bible is an app by Eternal Stone (Victor Javier Vidal Durón, individual developer). The Bible, reading plans, prayer, and every other core feature are, and will always remain, completely free.</p>
-    <p>The app works without creating an account. Signing in with Google is <strong>optional</strong> and is only used to sync your content across your devices.</p>
+    <p>You don't need to create an account to use the app. The first time you open it, the app creates an anonymous Firebase user on its own, without your name or email. Its identifier goes into crash reports. Signing in with Google is <strong>optional</strong>: it's used to sync your content across your devices and to get your purchases back if you switch devices.</p>
   </section>
 
   <section>
@@ -308,23 +338,27 @@
     <div class="datacard">
       <div class="datarow">
         <dt>Account</dt>
-        <dd>If you choose to sign in with Google, we receive your name and email address from Google to identify your account.</dd>
+        <dd>If you choose to sign in with Google, we receive your name, your email address, and the web address of your Google profile photo to identify your account.</dd>
       </div>
       <div class="datarow">
         <dt>Your content</dt>
-        <dd>Only if you're signed in: your favorites, notes, highlights, bookmarks, memorization cards, and review history are saved under your own account so they're available on every device. They're never visible to other users — the app has no social, messaging, or public-content features.</dd>
+        <dd>Only if you're signed in: your favorites (with their tags and notes), your notes (including lectio prayers you save as a note), your highlights, your memorization cards, and a summary of your reviews (for example, your longest streak and the days you reviewed) are saved under your own account so they're available on every device. If two devices change the same thing and you choose in the app how to resolve it, a copy of both versions and of the result is saved in your account. If you used earlier versions of the app, your account may also hold a record of each review; the app gradually deletes the ones older than 12 months. No other user can see your content: the app has no messaging or public content. If you share a plan or a study with a link, its data travels inside the link and our server doesn't receive it; whoever opens that link can see it.</dd>
       </div>
       <div class="datarow">
         <dt>Purchases</dt>
-        <dd>If you make an offering/unlock a premium feature through Google Play, the purchase is processed by RevenueCat, which receives your purchase and subscription data — never your Bible content.</dd>
+        <dd>Purchases (the offering or the premium feature) are paid through Google Play and processed by RevenueCat. RevenueCat starts when you open the app, even if you never buy anything, and gives you its own anonymous identifier. If you sign in, it also receives your account identifier. If you buy, it receives your purchase and subscription data. It never receives your Bible content. If you redeem a gift code, the app sends it to our redemption server, on Vercel. The code, your user identifier, and the redemption date are recorded in our database, on Firebase. According to RevenueCat, it may infer your country from your IP address. It doesn't collect your precise location.</dd>
       </div>
       <div class="datarow">
         <dt>Crash diagnostics</dt>
-        <dd>We use Firebase Crashlytics to detect and fix technical errors. From your first use of the app, an anonymous device identifier (unrelated to your identity) is generated to associate crash reports and investigate them. If you sign in, that identifier is additionally linked to your account.</dd>
+        <dd>We use Firebase Crashlytics to detect and fix technical errors. It's always on, from your first use of the app. Each crash report carries technical details about the error, installation identifiers created by Firebase and Crashlytics, and the identifier of the app's anonymous user. If you sign in, reports sent after that carry your account identifier. A log of what you last did in the app travels with the report. That log may include, for example, the book, chapter, and verse you were reading or sharing, the topic you were listening to, or that you finished a prayer. In app versions before 3.2.63, it could also include the emotion you chose or the name you gave a collection.</dd>
       </div>
       <div class="datarow">
         <dt>Reminders</dt>
         <dd>Notifications (verse of the day, prayer, memorization, etc.) are scheduled and generated entirely on your own device. They are never sent to our servers or any external service.</dd>
+      </div>
+      <div class="datarow">
+        <dt>Security</dt>
+        <dd>To protect the service from abuse, the app uses Firebase App Check with Google Play Integrity. From the first time you open the app, even if you don't sign in, App Check asks Google Play for proof that it's the genuine app on a real device, and the app uses that proof when it connects to our services on Firebase. To give that proof, Google Play checks the app, its license, the environment, and the device, and receives technical data about them. App Check doesn't keep that data. Google Play handles it under its own terms and, according to Google, deletes it after a fixed retention period. We don't use it to identify you.</dd>
       </div>
     </div>
 
@@ -339,35 +373,58 @@
     <ul>
       <li>Sync your content across the devices where you use the app.</li>
       <li>Restore your purchases if you switch devices.</li>
+      <li>Redeem your gift codes.</li>
       <li>Detect and fix technical errors.</li>
+      <li>Protect the service from abuse.</li>
     </ul>
   </section>
 
   <section>
     <h2 class="serif">Who we share it with</h2>
-    <p>We use the following providers as service processors — they act on our instructions, not as independent recipients of your information:</p>
+    <p>We use these providers to run the app:</p>
     <ul>
-      <li><strong>Google Firebase</strong> (authentication, content sync, crash diagnostics)</li>
+      <li><strong>Google Firebase</strong> (authentication, content sync, crash diagnostics, and App Check)</li>
       <li><strong>RevenueCat</strong> (in-app purchase processing)</li>
+      <li><strong>Vercel</strong> (hosts our gift-code redemption server)</li>
+      <li><strong>GitHub</strong> (hosts this page, sharing links, and Bible version downloads; it logs visitors' IP addresses for security)</li>
     </ul>
+    <p>Firebase and RevenueCat are service processors: they act on our instructions, not as independent recipients of your information.</p>
+    <p>In addition, Google Play checks the app and the device with Play Integrity (see "Security" above). For that, it follows its own terms, not our instructions.</p>
     <p>Each has its own privacy policy. We do not sell or share your information for advertising purposes.</p>
   </section>
 
   <section>
     <h2 class="serif">Security and retention</h2>
-    <p>Your synced content is kept for as long as your account exists. You can delete your account and all synced content directly from the app (see "Your rights" below) or by email request; either way, your cloud content is deleted immediately.</p>
+    <p>Your synced content is kept for as long as your account exists. You can delete your account and your synced content from the app or by email request. What is deleted, what remains, and how long it takes are explained in "Delete your account" below.</p>
+  </section>
+
+  <section id="delete-account">
+    <h2 class="serif">Delete your account</h2>
+    <p>You can delete your account directly in the app: open <strong>Settings → Account → Delete account</strong> and confirm. You can also ask by email at <a href="mailto:victorvdu+eternalstone@gmail.com">victorvdu+eternalstone@gmail.com</a>; in that case, we do it for you.</p>
+    <p>When you confirm, the app deletes your cloud content, one part after another: favorites, notes, highlights, memorization cards, the summary and the record of your reviews, and the copies saved when you chose between two versions. Then it deletes your account and signs you out. Your Google account itself is not deleted: it's only unlinked from the app.</p>
+    <p>If something fails, the app tells you and stops. By then, some or all of your cloud content may already be deleted. You can try again or write to us.</p>
+    <p>What's saved on that phone is not deleted: your content stays in the app. You can remove it yourself from the phone's settings or by uninstalling the app. If you use Android backup, Google may also keep a copy in your Google account; you control that one.</p>
+    <p>Before you delete your account, sign out on your other devices. If another device is still signed in, anything it uploads afterwards could remain on our servers.</p>
+    <p>Some things the app doesn't delete, or that take time to be deleted:</p>
+    <ul>
+      <li>RevenueCat keeps your identifier and your purchase history.</li>
+      <li>If you redeemed a gift code, the redemption stays on record, with your user identifier and the date.</li>
+      <li>According to Firebase, your account's sign-in information is removed from its systems and its backups within 180 days after the account is deleted.</li>
+      <li>According to Firebase, Crashlytics keeps crash reports and their identifiers for 90 days. After that, it starts removing them from its systems and its backups.</li>
+    </ul>
+    <p>If you also want us to delete your RevenueCat record, including your purchase history, and the record of your gift code, write to us before you delete your account and paste your support ID (Settings → Account) in the email.</p>
   </section>
 
   <section>
     <h2 class="serif">Your rights: access, correct, or delete your information</h2>
-    <p>You can delete your account directly in the app: open <strong>Settings → Account → Delete account</strong>, confirm the action, and your account and all synced content (favorites, notes, highlights, bookmarks, memorization cards, your review history, and your memorization stats) are immediately deleted from our servers. Content still stored locally on that device is not automatically erased (same as signing out) — you can clear it yourself from the device's settings or by uninstalling the app.</p>
-    <p>If you'd rather not use the app, or want to access, correct your information, or request deletion another way, write to us at <a href="mailto:victorvdu+eternalstone@gmail.com">victorvdu+eternalstone@gmail.com</a>. We'll handle your request within a reasonable time.</p>
+    <p>To delete your account, see <a href="#delete-account">"Delete your account"</a> above.</p>
+    <p>If you'd rather not use the app, or want to access or correct your information, or request deletion another way, write to us at <a href="mailto:victorvdu+eternalstone@gmail.com">victorvdu+eternalstone@gmail.com</a>. We'll handle your request within 30 days.</p>
     <p>If you live in a region with additional privacy rights (for example, the European Economic Area, the UK, or California), you can exercise them by writing to the same address.</p>
   </section>
 
   <section>
     <h2 class="serif">Children</h2>
-    <p>Reading the Bible and the app's core features are available to everyone. We do not knowingly direct the app at children under 13 or knowingly collect personal information from them. If a parent or guardian believes this has happened, please contact us to have the information removed.</p>
+    <p>Reading the Bible and the app's core features are available to everyone. We do not intentionally direct the app at children under 13 or knowingly collect personal information from them. If a parent or guardian believes this has happened, please contact us to have the information removed. The app includes “Bible for Kids”, a section of Bible stories that doesn't ask for personal information. Crash reports work there the same as in the rest of the app.</p>
   </section>
 
   <section>
@@ -384,18 +441,31 @@
 </main>
 
 <script>
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+    });
+    document.querySelectorAll('[data-setlang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-setlang') === lang));
+    });
+  }
   document.querySelectorAll('[data-setlang]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var lang = btn.getAttribute('data-setlang');
-      document.querySelectorAll('[data-lang]').forEach(function (el) {
-        el.classList.toggle('active', el.getAttribute('data-lang') === lang);
-      });
-      document.querySelectorAll('[data-setlang]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
+      setLang(btn.getAttribute('data-setlang'));
       window.scrollTo({top: 0, behavior: 'smooth'});
     });
   });
+  // A link to #eliminar-cuenta or #delete-account opens in its own language.
+  function showAnchor() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    var block = target && target.closest('[data-lang]');
+    if (!block) return;
+    setLang(block.getAttribute('data-lang'));
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', showAnchor);
+  showAnchor();
 </script>
 
 </body>
