@@ -223,19 +223,19 @@
       </div>
       <div class="datarow">
         <dt>Tu contenido</dt>
-        <dd>Solo si iniciaste sesión: tus favoritos (con sus etiquetas y notas), tus notas (también las oraciones de la lectio que guardas como nota), tus resaltados, tus tarjetas de memorización y un resumen de tus repasos (por ejemplo, tu mejor racha y los días en que repasaste) se guardan bajo tu propia cuenta, para que los tengas en todos tus dispositivos. Si dos dispositivos cambian lo mismo y tú eliges en la app cómo queda, se guarda en tu cuenta una copia de las dos versiones y del resultado. Si usaste versiones anteriores de la app, en tu cuenta también puede haber un registro de cada repaso; la app va borrando los que tienen más de 12 meses. Ningún otro usuario puede ver tu contenido: la app no tiene mensajería ni contenido público. Si compartes un plan o un estudio con un enlace, sus datos van dentro del enlace y nuestro servidor no los recibe; los ve quien abra ese enlace.</dd>
+        <dd>Solo si iniciaste sesión: tus favoritos (con sus colecciones y notas), tus notas (también las oraciones de la lectio que guardas como nota), tus resaltados, tus tarjetas de memorización y un resumen de tus repasos (por ejemplo, tu mejor racha y los días en que repasaste) se guardan bajo tu propia cuenta, para que los tengas en todos tus dispositivos. Si dos dispositivos cambian lo mismo y tú eliges en la app cómo queda, se guarda en tu cuenta una copia de las dos versiones y del resultado. Si usaste versiones anteriores de la app, en tu cuenta también puede haber un registro de cada repaso; la app va borrando los que tienen más de 12 meses. Ningún otro usuario puede ver tu contenido: la app no tiene mensajería ni contenido público. Si compartes un plan o un estudio con un enlace, sus datos van dentro del enlace y nuestro servidor no los recibe; los ve quien abra ese enlace.</dd>
       </div>
       <div class="datarow">
         <dt>Compras</dt>
-        <dd>Las compras (la ofrenda o la función premium) se pagan con Google Play y las procesa RevenueCat. RevenueCat se pone en marcha al abrir la app, aunque no compres nada, y te asigna un identificador anónimo propio. Si inicias sesión, también recibe el identificador de tu cuenta. Si compras, recibe los datos de la compra y de tu suscripción. Nunca recibe tu contenido bíblico. Si canjeas un código de regalo, la app lo manda a nuestro servidor de canje, en Vercel. El código, tu identificador de usuario y la fecha del canje quedan anotados en nuestra base de datos, en Firebase. Según RevenueCat, puede deducir tu país a partir de tu dirección IP. No recibe tu ubicación exacta.</dd>
+        <dd>Las compras (la ofrenda o la función premium) se pagan con Google Play y las procesa RevenueCat. RevenueCat se pone en marcha al abrir la app, aunque no compres nada, y te asigna un identificador anónimo propio. Si inicias sesión, también recibe el identificador de tu cuenta. Si compras, recibe los datos de la compra y de tu suscripción. Nunca recibe tu contenido bíblico. Si canjeas un código de regalo, la app lo manda a nuestro servidor de canje, en Vercel, con el comprobante de tu sesión, que incluye tu nombre y tu correo. El código, tu identificador de usuario y la fecha del canje quedan anotados en nuestra base de datos, en Firebase. Según RevenueCat, puede deducir tu país a partir de tu dirección IP. No recibe tu ubicación exacta.</dd>
       </div>
       <div class="datarow">
         <dt>Diagnóstico de fallos</dt>
-        <dd>Usamos Firebase Crashlytics para detectar y corregir errores técnicos. Está activo siempre, desde el primer uso de la app. Cada reporte de fallo lleva detalles técnicos del error, unos identificadores de instalación que crean Firebase y Crashlytics, y el identificador del usuario anónimo de la app. Si inicias sesión, los reportes que se envíen después llevan el identificador de tu cuenta. Con el reporte viaja también un registro de lo último que hiciste en la app. Ese registro puede incluir, por ejemplo, el libro, el capítulo y el versículo que leías o compartías, el tema que escuchabas o que terminaste una oración. En las versiones de la app anteriores a la 3.2.63 también podía incluir la emoción que elegías o el nombre que le dabas a una colección.</dd>
+        <dd>Usamos Firebase Crashlytics para detectar y corregir errores técnicos. Está activo siempre, desde el primer uso de la app. Aunque no haya fallos, Firebase anota cuándo abres la app, con la marca y el modelo del teléfono. Cada reporte de fallo lleva detalles técnicos del error, unos identificadores de instalación que crean Firebase y Crashlytics, y el identificador del usuario anónimo de la app. Si inicias sesión, los reportes que se envíen después llevan el identificador de tu cuenta. Con el reporte viaja también un registro de lo último que hiciste en la app. Ese registro puede incluir, por ejemplo, el libro, el capítulo y el versículo que leías o compartías, el tema que escuchabas o que terminaste una oración. En las versiones de la app anteriores a la 3.2.63 también podía incluir la emoción que elegías o el nombre que le dabas a una colección.</dd>
       </div>
       <div class="datarow">
         <dt>Recordatorios</dt>
-        <dd>Las notificaciones (versículo del día, oración, memorización, etc.) se programan y se generan enteramente dentro de tu propio dispositivo. Nunca se envían a nuestros servidores ni a ningún servicio externo.</dd>
+        <dd>Las notificaciones (versículo del día, oración, memorización, etc.) se programan y se generan enteramente dentro de tu propio dispositivo. Su contenido nunca se envía a nuestros servidores ni a ningún servicio externo. La hora que eliges sí puede ir en el registro de un reporte de fallo.</dd>
       </div>
       <div class="datarow">
         <dt>Seguridad</dt>
@@ -245,7 +245,7 @@
 
     <div class="callout">
       <p class="callout-title">Lo que NO hacemos</p>
-      <p>No usamos ningún SDK de publicidad ni de analítica de comportamiento. No vendemos tu información. No la compartimos con terceros para fines de marketing.</p>
+      <p>No usamos ningún SDK de publicidad ni Google Analytics. No vendemos tu información. No la compartimos con terceros para fines de marketing.</p>
     </div>
   </section>
 
@@ -288,8 +288,8 @@
     <p>Antes de eliminar tu cuenta, cierra sesión en tus otros dispositivos. Si otro dispositivo sigue con la sesión abierta, lo que suba después podría quedar en nuestros servidores.</p>
     <p>Hay cosas que la app no borra, o que tardan en borrarse:</p>
     <ul>
-      <li>En RevenueCat quedan tu identificador y tu historial de compras.</li>
-      <li>Si canjeaste un código de regalo, queda anotado el canje, con tu identificador de usuario y la fecha.</li>
+      <li>En RevenueCat quedan tu identificador y tu historial de compras. La app de ese teléfono sigue usando ese identificador con RevenueCat hasta que la desinstales, borres sus datos o inicies sesión con otra cuenta.</li>
+      <li>Si canjeaste un código de regalo, queda anotado el canje, con tu identificador de usuario y la fecha. Si el canje falla o se repite, el registro de nuestro servidor también anota el código y tu identificador.</li>
       <li>Según Firebase, la información de inicio de sesión de tu cuenta se quita de sus sistemas y de sus copias de seguridad en un plazo de hasta 180 días después de eliminarla.</li>
       <li>Según Firebase, Crashlytics guarda los reportes de fallo y sus identificadores durante 90 días. Después empieza a quitarlos de sus sistemas y de sus copias de seguridad.</li>
     </ul>
@@ -305,7 +305,7 @@
 
   <section>
     <h2 class="serif">Menores de edad</h2>
-    <p>La lectura de la Biblia y las funciones esenciales de la app están disponibles para todo público. No dirigimos la aplicación intencionalmente a niños menores de 13 años ni recopilamos conscientemente información personal de ellos. Si un padre o tutor cree que esto ha ocurrido, puede escribirnos para eliminar la información. La app incluye «Biblia para niños», una sección de historias bíblicas que no pide datos personales. Los reportes de fallo funcionan ahí igual que en el resto de la app.</p>
+    <p>La lectura de la Biblia y las funciones esenciales de la app están disponibles para todo público. No dirigimos la aplicación intencionalmente a niños menores de 13 años ni recopilamos conscientemente información personal de ellos. Si un padre o tutor cree que esto ha ocurrido, puede escribirnos. Si el menor inició sesión con Google, podemos borrar su cuenta; si no, no tenemos forma de saber qué datos son suyos. La app incluye «Biblia para niños», una sección de historias bíblicas que no pide datos personales. Los reportes de fallo funcionan ahí igual que en el resto de la app.</p>
   </section>
 
   <section>
@@ -342,19 +342,19 @@
       </div>
       <div class="datarow">
         <dt>Your content</dt>
-        <dd>Only if you're signed in: your favorites (with their tags and notes), your notes (including lectio prayers you save as a note), your highlights, your memorization cards, and a summary of your reviews (for example, your longest streak and the days you reviewed) are saved under your own account so they're available on every device. If two devices change the same thing and you choose in the app how to resolve it, a copy of both versions and of the result is saved in your account. If you used earlier versions of the app, your account may also hold a record of each review; the app gradually deletes the ones older than 12 months. No other user can see your content: the app has no messaging or public content. If you share a plan or a study with a link, its data travels inside the link and our server doesn't receive it; whoever opens that link can see it.</dd>
+        <dd>Only if you're signed in: your favorites (with their collections and notes), your notes (including lectio prayers you save as a note), your highlights, your memorization cards, and a summary of your reviews (for example, your longest streak and the days you reviewed) are saved under your own account so they're available on every device. If two devices change the same thing and you choose in the app how to resolve it, a copy of both versions and of the result is saved in your account. If you used earlier versions of the app, your account may also hold a record of each review; the app gradually deletes the ones older than 12 months. No other user can see your content: the app has no messaging or public content. If you share a plan or a study with a link, its data travels inside the link and our server doesn't receive it; whoever opens that link can see it.</dd>
       </div>
       <div class="datarow">
         <dt>Purchases</dt>
-        <dd>Purchases (the offering or the premium feature) are paid through Google Play and processed by RevenueCat. RevenueCat starts when you open the app, even if you never buy anything, and gives you its own anonymous identifier. If you sign in, it also receives your account identifier. If you buy, it receives your purchase and subscription data. It never receives your Bible content. If you redeem a gift code, the app sends it to our redemption server, on Vercel. The code, your user identifier, and the redemption date are recorded in our database, on Firebase. According to RevenueCat, it may infer your country from your IP address. It doesn't collect your precise location.</dd>
+        <dd>Purchases (the offering or the premium feature) are paid through Google Play and processed by RevenueCat. RevenueCat starts when you open the app, even if you never buy anything, and gives you its own anonymous identifier. If you sign in, it also receives your account identifier. If you buy, it receives your purchase and subscription data. It never receives your Bible content. If you redeem a gift code, the app sends it to our redemption server, on Vercel, with your sign-in proof, which includes your name and email. The code, your user identifier, and the redemption date are recorded in our database, on Firebase. According to RevenueCat, it may infer your country from your IP address. It doesn't collect your precise location.</dd>
       </div>
       <div class="datarow">
         <dt>Crash diagnostics</dt>
-        <dd>We use Firebase Crashlytics to detect and fix technical errors. It's always on, from your first use of the app. Each crash report carries technical details about the error, installation identifiers created by Firebase and Crashlytics, and the identifier of the app's anonymous user. If you sign in, reports sent after that carry your account identifier. A log of what you last did in the app travels with the report. That log may include, for example, the book, chapter, and verse you were reading or sharing, the topic you were listening to, or that you finished a prayer. In app versions before 3.2.63, it could also include the emotion you chose or the name you gave a collection.</dd>
+        <dd>We use Firebase Crashlytics to detect and fix technical errors. It's always on, from your first use of the app. Even when nothing fails, Firebase records when you open the app, along with your phone's make and model. Each crash report carries technical details about the error, installation identifiers created by Firebase and Crashlytics, and the identifier of the app's anonymous user. If you sign in, reports sent after that carry your account identifier. A log of what you last did in the app travels with the report. That log may include, for example, the book, chapter, and verse you were reading or sharing, the topic you were listening to, or that you finished a prayer. In app versions before 3.2.63, it could also include the emotion you chose or the name you gave a collection.</dd>
       </div>
       <div class="datarow">
         <dt>Reminders</dt>
-        <dd>Notifications (verse of the day, prayer, memorization, etc.) are scheduled and generated entirely on your own device. They are never sent to our servers or any external service.</dd>
+        <dd>Notifications (verse of the day, prayer, memorization, etc.) are scheduled and generated entirely on your own device. Their content is never sent to our servers or any external service. The time you pick may go into the log of a crash report.</dd>
       </div>
       <div class="datarow">
         <dt>Security</dt>
@@ -364,7 +364,7 @@
 
     <div class="callout">
       <p class="callout-title">What we don't do</p>
-      <p>We don't use any advertising or behavioral-analytics SDK. We don't sell your information. We don't share it with third parties for marketing purposes.</p>
+      <p>We don't use any advertising SDK or Google Analytics. We don't sell your information. We don't share it with third parties for marketing purposes.</p>
     </div>
   </section>
 
@@ -407,8 +407,8 @@
     <p>Before you delete your account, sign out on your other devices. If another device is still signed in, anything it uploads afterwards could remain on our servers.</p>
     <p>Some things the app doesn't delete, or that take time to be deleted:</p>
     <ul>
-      <li>RevenueCat keeps your identifier and your purchase history.</li>
-      <li>If you redeemed a gift code, the redemption stays on record, with your user identifier and the date.</li>
+      <li>RevenueCat keeps your identifier and your purchase history. The app on that phone keeps using that identifier with RevenueCat until you uninstall it, clear its data, or sign in with another account.</li>
+      <li>If you redeemed a gift code, the redemption stays on record, with your user identifier and the date. If the redemption fails or is repeated, our server's log also records the code and your identifier.</li>
       <li>According to Firebase, your account's sign-in information is removed from its systems and its backups within 180 days after the account is deleted.</li>
       <li>According to Firebase, Crashlytics keeps crash reports and their identifiers for 90 days. After that, it starts removing them from its systems and its backups.</li>
     </ul>
@@ -424,7 +424,7 @@
 
   <section>
     <h2 class="serif">Children</h2>
-    <p>Reading the Bible and the app's core features are available to everyone. We do not intentionally direct the app at children under 13 or knowingly collect personal information from them. If a parent or guardian believes this has happened, please contact us to have the information removed. The app includes “Bible for Kids”, a section of Bible stories that doesn't ask for personal information. Crash reports work there the same as in the rest of the app.</p>
+    <p>Reading the Bible and the app's core features are available to everyone. We do not intentionally direct the app at children under 13 or knowingly collect personal information from them. If a parent or guardian believes this has happened, please contact us. If the child signed in with Google, we can delete their account; if not, we have no way to tell which data is theirs. The app includes “Bible for Kids”, a section of Bible stories that doesn't ask for personal information. Crash reports work there the same as in the rest of the app.</p>
   </section>
 
   <section>
