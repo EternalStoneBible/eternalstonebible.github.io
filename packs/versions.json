@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-07-01",
+  "generated": "2026-12-23",
   "note": "Per-version SQLite packs for Eternal Bible. Each pack has a single verses table (book_id,book_name,chapter,verse,text). Imported via ATTACH+INSERT; FTS auto-indexes on device. Public domain.",
   "versions": [
     {
@@ -12,7 +12,7 @@
       "license": "Public Domain",
       "url": "https://eternalstonebible.github.io/packs/kjv.sqlite",
       "bytes": 4968448,
-      "sha256": "ae0605aeed8666a2b4e13921bfa66c4f80eba8013a82b32b63a3798cd7af0079",
+      "sha256": "7784bf1da460e9a249ec0a0a0a28c8207d2e9bcb05ab41cbf78513b9f92d8689",
       "verseCount": 31102
     },
     {
@@ -41,14 +41,14 @@
     },
     {
       "id": "SSE1569",
-      "name": "Sagradas Escrituras 1569",
-      "abbreviation": "SSE1569",
+      "name": "Reina-Valera 1865",
+      "abbreviation": "RV1865",
       "language": "es",
-      "year": "1569",
-      "license": "Public Domain",
+      "year": "1865",
+      "license": "1865 text: public domain. Digital edition: Ministerios Valera 1865, CC0 1.0",
       "url": "https://eternalstonebible.github.io/packs/sse1569.sqlite",
       "bytes": 4739072,
-      "sha256": "7b335aedf5f35c9ff12c5f4627f472a38cd0193454b7c91431e2e361fd4a9648",
+      "sha256": "4ff0c0fd49c0e0253963408b31d7e01f16b3cae33c991f7dfd9cd79d3efb3ab8",
       "verseCount": 31098
     }
   ]
